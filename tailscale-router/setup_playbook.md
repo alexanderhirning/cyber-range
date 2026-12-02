@@ -160,7 +160,7 @@ Rather than giving users access to this primary VM, we could set up SSH access t
 ```
 doas rc-update add local default
 doas mkdir /etc/local.d
-doas ash -c 'curl https://github.com/alexanderhirning/cyber-range/blob/main/tailscale-router/ip_forward.sh > /etc/local.d/network.start'
+doas ash -c 'curl -L -o /etc/local.d/network.start https://github.com/alexanderhirning/cyber-range/raw/main/tailscale-router/ip_forward.sh'
 doas chmod /etc/local.d/network.start
 ```
 
