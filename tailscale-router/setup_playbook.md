@@ -18,7 +18,7 @@ Boot the machine and log in as root. there will be no password by default on the
 4. Select `n` when asked about further manual network configuration.
 5. Set the **DNS domain name** to `internal`.
 6. set **DNS nameserver(s)** to `1.1.1.1 8.8.8.8` (note the lack of a comma, unlike most setups). If you're having resolving syntax issues, just set it to `1.1.1.1` and worry about failover after the initial setup.
-7. Set a secure root password that you don't use anywhere else. Remember that you don't want anyoneto successfully crack this password, but you also don't want it to be the same as your other passwords, just in case someone tries (this IS a cyber range, after all).
+7. Set a secure root password that you don't use anywhere else. Remember that you don't want anyone to successfully crack this password, but you also don't want it to be the same as your other passwords, just in case someone tries (this IS a cyber range, after all).
 8. For the timezone, probably enter `US` and `Pacific`, unless you're not from the West Coast of the US. (Make sure it's set to the correct timezone for your actual location).
 9. Hit enter to skip the proxy settings.
 10. Select `c` (to enable community repositories) and then `f` when asked for an APK mirror or enter your preferred mirror (I'm closest to dl-cdn.alpinelinux.org). If you get an error saying you can't find the mirror, see the section below titled `connecting to the internet`.
@@ -55,7 +55,7 @@ rc-service networking restart
 TOP TIP: I've typed `resolve.conf` one too many times. If you've done the same, there's a simple solution. You can quickly rename the file by running `mv /etc/resolve.conf /etc/resolv.conf`. You'll have to re-run the `rc-service networking restart` command.
 
 ### In Case You Forgot To Create A Real Non-Root User
-It is possible to blindly skip past creating a default user. Not to worry, you can actually log in as root and fix this easily. Run the following list of commands, changing the relavant information to whatever you like and selecting a secure password. I'll use johndoe as my example username.
+It is possible to blindly skip past creating a default user. Not to worry, you can actually log in as root and fix this easily. Run the following list of commands, changing the relevant information to whatever you like and selecting a secure password. I'll use johndoe as my example username.
 
 ```
 adduser -h /home/johndoe -s /bin/ash johndoe
@@ -131,7 +131,7 @@ ClientAliveCountMax 2
 MaxStartups 3:50:10
 PermitTunnel no
 
-AuthernticationMethods publickey
+AuthenticationMethods publickey
 AllowUsers johndoe
 ```
 
@@ -155,7 +155,7 @@ doas ash -c 'curl https://github.com/yourname.keys >> /root/.ssh/authorized_keys
 ```
 
 ## Set Up Routing To A Secondary VM
-Rather than giving users access to this primary VM, we could set up SSH access through a TLS jump tunnel to a secondary VM (probably Ubuntu, as this is more familiar to your students). You actually provde this SSH access a wide variety of ways. I have chosen to do it in a rather unorthodox (and almost entirely invisible) way, and you get to follow along in my mild insanity if you would like. If you like routing, I challenge you to find a better, more appropriate way to do this final step of setting up the router.
+Rather than giving users access to this primary VM, we could set up SSH access through a TLS jump tunnel to a secondary VM (probably Ubuntu, as this is more familiar to your students). You actually provide this SSH access a wide variety of ways. I have chosen to do it in a rather unorthodox (and almost entirely invisible) way, and you get to follow along in my mild insanity if you would like. If you like routing, I challenge you to find a better, more appropriate way to do this final step of setting up the router.
 
 ```
 doas rc-update add local default
@@ -179,6 +179,6 @@ I challenge anyone who finds this process interesting to create an automated scr
 2. Pulls public SSH keys from a public source, like github.com.
 3. Completes the entire setup from this playbook.
 4. Would be transferrable to anyone looking to run this setup with minimal effort, interactively taking user input to get any necessary information from the installing user (such as github account name for SSH key setup).
-5. Has built in error handling for likely issues and errors (misconfigured network connection, nonexistant github account, script already partially run, etc.) that points the installing user in the right direction to fix these issues.
+5. Has built in error handling for likely issues and errors (misconfigured network connection, nonexistent github account, script already partially run, etc.) that points the installing user in the right direction to fix these issues.
 
 If you do, I encourage you to publish it to your GitHub account and email me a link to your work.
