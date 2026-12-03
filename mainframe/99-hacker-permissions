@@ -1,1 +1,1 @@
-DPkg::Post-Invoke { "/opt/package-modify/set-hacker-permissions"; };
+DPkg::Post-Invoke { "/opt/scripts/set-hacker-permissions"; };
